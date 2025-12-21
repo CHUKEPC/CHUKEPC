@@ -73,7 +73,7 @@
 </p>
 
 - **Автоматизация**: Selenium, Playwright, Requests, BeautifulSoup  
-- **Telegram-боты**: Aiogram, Telebot, Telethon  
+- **Telegram-боты**: Aiogram, Telebot, Telethon, Pyrogram, Kurigram, PyroTGFork
 - **Базы данных**: MySQL, SQLite, PostgreSQL  
 - **DevOps и инструменты**: Git, Docker, Linux  
 - **Асинхронное программирование**: asyncio, Aiohttp  
