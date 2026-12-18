@@ -77,10 +77,23 @@ HIGHLIGHTS = [
      'resold higher.'),
     ('coin', 'TON coin sniper',
      'Spots new coin launches in the TON ecosystem and buys right away.'),
-    ('laptop', 'Telegram for macOS',
-     'Active contributor to the open-source Telegram client for macOS.'),
     ('lock', 'Client work under NDA',
      'Most commercial projects are private by agreement with clients.'),
+]
+
+OSS_INTRO = ['Authored 105 pull requests to the official',
+             'Telegram repos: Telegram for macOS and Loom.']
+OSS_BARS = [
+    ('AUTHORED', 105, MILK),
+    ('MERGED', 56, RED),
+    ('ADAPTED BY TEAM', 26, CARAMEL),
+    ('IN LOOM MAIN', 4, PINE),
+]
+OSS_ACCEPTED = (86, 105)
+OSS_PRS = [
+    ('#403', 'Render large WebP stickers inline'),
+    ('#304', 'Enable polls in Saved Messages'),
+    ('#381', 'Keep table-cell formatting on paste'),
 ]
 
 REPOS = [
@@ -874,6 +887,69 @@ def journey():
     svg.save('journey.svg')
 
 
+def opensource():
+    n_intro, n_pr = len(OSS_INTRO), len(OSS_PRS)
+    H = 21 + n_intro * 11 + 6 + len(OSS_BARS) * 16 + 4 + 25 + 13 + n_pr * 13 + 4
+    acc, tot = OSS_ACCEPTED
+    label = ('Open source. ' + ' '.join(OSS_INTRO) + ' ' +
+             ', '.join(f'{a.lower()}: {b}' for a, b, _ in OSS_BARS) +
+             f'. {acc} of {tot} accepted. Notable merged PRs: ' +
+             '; '.join(f'{a} {b}' for a, b in OSS_PRS) + '.')
+    svg = Svg(W, H, label)
+    window(svg, 0, 0, W, H, 'OPEN SOURCE')
+    y = 21
+    for line in OSS_INTRO:
+        svg.text(10, y, line, CHOC_DK)
+        y += 11
+    y += 6
+    # bars grow once on load, then a light glint runs along them
+    svg.css.append('@keyframes grow{from{transform:scaleX(0)}}'
+                   '.gr{transform-box:fill-box;transform-origin:0 0;animation:grow 1.2s steps(24) backwards}'
+                   '@keyframes glint{0%{transform:translateX(0)}60%,100%{transform:translateX(230px)}}'
+                   '.gl{animation:glint 4s linear infinite}')
+    bx, unit = 136, 2
+    total = max(v for _, v, _ in OSS_BARS)
+    for k, (name, val, color) in enumerate(OSS_BARS):
+        delay = 0.3 + k * 0.35
+        svg.text(10, y + 2, name, color if color != MILK else COCOA)
+        tw_ = total * unit
+        svg.rect(bx - 1, y - 1, tw_ + 2, 12, CHOC_DK)
+        svg.rect(bx, y, tw_, 10, CREAM)
+        w = max(2, val * unit)
+        cid = svg.uid('b')
+        svg.defs.append(f'<clipPath id="{cid}"><rect x="{bx}" y="{y}" width="{w}" height="10"/></clipPath>')
+        svg.add(f'<g class="gr" style="animation-delay:{delay:.2f}s">')
+        svg.rect(bx, y, w, 10, color)
+        svg.rect(bx, y, w, 2, SNOW, ' opacity=".35"')
+        svg.rect(bx, y + 8, w, 2, CHOC_DK, ' opacity=".25"')
+        svg.add('</g>')
+        svg.add(f'<g clip-path="url(#{cid})"><g class="gl" style="animation-delay:{1.8 + k * 0.5:.2f}s">'
+                f'<rect x="{bx - 8}" y="{y}" width="3" height="10" fill="{SNOW}" opacity=".55"/></g></g>')
+        svg.text(bx + tw_ + 8, y + 2, str(val), CHOC_DK,
+                 attrs=f' style="animation:hide {delay + 1.2:.2f}s steps(1)"')
+        y += 16
+    y += 4
+    # accepted summary plate
+    msg = f'{acc} OF {tot} ACCEPTED · {round(100 * acc / tot)}%'
+    pw = tw(msg) + 30
+    framed(svg, 10, y, pw, 15, RED, CHOC_DK)
+    svg.rect(11, y + 1, pw - 2, 1, RED_LT)
+    svg.add('<g class="cur">')
+    svg.text(16, y + 4, '★', CARAMEL)
+    svg.add('</g>')
+    svg.css.append('.cur{animation:blink 1.1s steps(1) infinite}')
+    svg.stext(28, y + 4, msg, SNOW, RED_DK)
+    y += 15 + 10
+    svg.text(10, y, 'NOTABLE MERGED PRS', COCOA)
+    y += 13
+    for num, title in OSS_PRS:
+        framed(svg, 10, y - 3, tw(num) + 8, 13, CARAMEL, CHOC_DK, 1)
+        svg.text(14, y, num, CHOC_DK)
+        svg.text(10 + tw(num) + 14, y, title, CHOC_DK)
+        y += 13
+    svg.save('opensource.svg')
+
+
 def highlights():
     blocks = [(icon, title, wrap(text, 44)) for icon, title, text in HIGHLIGHTS]
     H = 20 + sum(max(28, 14 + 10 * len(t)) + 10 for *_, t in blocks) - 4
@@ -1034,6 +1110,7 @@ if __name__ == '__main__':
             os.remove(os.path.join(ASSETS, f))
     hero()
     about()
+    opensource()
     journey()
     highlights()
     repos()

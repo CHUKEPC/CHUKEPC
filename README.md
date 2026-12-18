@@ -7,11 +7,15 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/TelegramMessenger/telegram-macos/pulls?q=is%3Apr+author%3ACHUKEPC+is%3Amerged"><img src="assets/opensource.svg" width="100%" alt="Open source. Authored 105 pull requests to the official Telegram repos, Telegram for macOS and Loom: 56 merged via GitHub, 26 adapted by the Telegram macOS team, 4 landed directly in Loom main. 86 of 105 accepted (82%). Notable merged PRs: #403 render large WebP stickers inline; #304 enable polls in Saved Messages; #381 keep table-cell formatting on paste."></a>
+</p>
+
+<p align="center">
   <img src="assets/journey.svg" width="100%" alt="Journey. 2019: got into programming — simple websites and bots. 2021: more complex tasks. 2023: website + Telegram bot system for 8 Minecraft servers. Then: deep into the Telegram & TON ecosystem — monitors, market parsers, sniper bots. Now: building client projects with FastAPI and Django and contributing to Telegram for macOS.">
 </p>
 
 <p align="center">
-  <img src="assets/highlights.svg" width="100%" alt="Highlights: Telegram gift sniper; gift market scanner; TON coin sniper; contributor to Telegram for macOS; client work under NDA.">
+  <img src="assets/highlights.svg" width="100%" alt="Highlights: Telegram gift sniper; gift market scanner; TON coin sniper; client work under NDA.">
 </p>
 
 <p align="center">
