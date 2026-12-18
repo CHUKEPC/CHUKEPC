@@ -455,17 +455,17 @@ ICONS = {
         '............',
         '............'],
     'plane': [
-        '...........o',
-        '.........oow',
-        '.......oowwo',
-        '.....oowwwo.',
-        '...oowwwwwo.',
-        '.oowwwwwrwo.',
-        '..oowwwrwwo.',
-        '....orrrwo..',
-        '....orwowo..',
-        '....oo..wo..',
-        '.........o..',
+        '..........oo',
+        '........oowo',
+        '......oowwso',
+        '....oowwwso.',
+        '..oowwwwsso.',
+        'oowwwwwssso.',
+        '..ooowwsso..',
+        '....owwsso..',
+        '....owsoo...',
+        '....oso.....',
+        '....oo......',
         '............'],
     'horn': [
         '.........oo.',
@@ -481,7 +481,7 @@ ICONS = {
         '............',
         '............'],
 }
-ICON_COLORS = dict(o=CHOC_DK, y=CARAMEL, r=RED, m=MILK, w=SNOW, d=CARAMEL_DK)
+ICON_COLORS = dict(o=CHOC_DK, y=CARAMEL, r=RED, m=MILK, w=SNOW, d=CARAMEL_DK, s=SAND)
 
 PINE_TREE = [
     '.......ss.......',
@@ -730,10 +730,11 @@ def hero():
     cols = [2, 2, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 2, 2, 2]
     ground(svg, W, 136, H, cols)
     put(svg, sprite(PINE_TREE, PINE_COLORS), 0, 78, 2)
-    put(svg, gift(0, 4, 16, 14, RED, RED_DK, CARAMEL), 28, 98, 1.5)
-    put(svg, gift(0, 4, 11, 9, CARAMEL, CARAMEL_DK, RED), 56, 115, 1.5)
-    put(svg, sprite(PINE_TREE, PINE_COLORS), 140, 120, 1)
-    put(svg, sprite(PINE_TREE, PINE_COLORS), 302, 107, 1)
+    # every object stands on its own block column (all scales are whole numbers)
+    put(svg, gift(0, 0, 22, 18, RED, RED_DK, CARAMEL), 25, 106)
+    put(svg, gift(0, 0, 14, 11, CARAMEL, CARAMEL_DK, RED), 51, 125)
+    put(svg, sprite(PINE_TREE, PINE_COLORS), 136, 119)
+    put(svg, sprite(PINE_TREE, PINE_COLORS), 298, 107)
     put(svg, sprite(MUG, MUG_COLORS), 361, 104, 2)
     steam(svg, 366, 93)
     put(svg, sprite(PINE_TREE, PINE_COLORS), 390, 78, 2)
@@ -1017,9 +1018,11 @@ def footer():
     snow(svg, W, H, 7, 30, 10)
     cols = [0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0]
     ground(svg, W, 36, H, cols)
-    put(svg, sprite(PINE_TREE, PINE_COLORS), 92, 5, 1.5)
-    put(svg, gift(0, 4, 12, 10, CARAMEL, CARAMEL_DK, RED), 206, 20, 1.2)
-    put(svg, sprite(PINE_TREE, PINE_COLORS), 330, 9, 1.2)
+    put(svg, sprite(PINE_TREE, PINE_COLORS), 88, 7)
+    put(svg, sprite(PINE_TREE, PINE_COLORS), 150, 19)
+    put(svg, gift(0, 0, 12, 10, CARAMEL, CARAMEL_DK, RED), 204, 14)
+    put(svg, gift(0, 0, 10, 8, RED, RED_DK, CARAMEL), 260, 28)
+    put(svg, sprite(PINE_TREE, PINE_COLORS), 316, 7)
     border(svg, W, H)
     svg.save('footer.svg')
 
